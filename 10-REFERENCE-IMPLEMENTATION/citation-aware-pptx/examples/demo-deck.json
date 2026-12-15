@@ -1,0 +1,67 @@
+{
+  "title": "Build from evidence, not from a blank slide",
+  "audience": "teams evaluating a presentation workflow",
+  "theme": {
+    "ink": "14283F",
+    "paper": "F5F3EE",
+    "accent": "16A6A1"
+  },
+  "sources": [
+    {
+      "source_id": "architecture",
+      "title": "Unified engine architecture",
+      "url": "https://github.com/minhkhoi010407-svg/canvas-presentation-byGit-GPT/blob/main/06-UNIFIED-ENGINE/ENGINE_ARCHITECTURE.md",
+      "accessed": "2026-12-15",
+      "support": "The artifact flow keeps the canonical deck independent from renderer-specific code."
+    },
+    {
+      "source_id": "design",
+      "title": "Design principles",
+      "url": "https://github.com/minhkhoi010407-svg/canvas-presentation-byGit-GPT/blob/main/00-CORE/DESIGN_PRINCIPLES.md",
+      "accessed": "2026-12-15",
+      "support": "The guidance calls for one principal point per slide and evidence-led design."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-neutral-model",
+      "text": "Keep the canonical brief, outline, assets, and storyboard independent of renderer-specific code.",
+      "source_id": "architecture"
+    },
+    {
+      "claim_id": "claim-one-point",
+      "text": "Each slide should make one principal point, expressed through a useful action title.",
+      "source_id": "design"
+    }
+  ],
+  "slides": [
+    {
+      "slide_id": "cover",
+      "type": "title",
+      "title": "Citation-aware outline and editable export",
+      "takeaway": "A small, explicit source-to-slide path",
+      "claim_ids": []
+    },
+    {
+      "slide_id": "outline",
+      "type": "statement",
+      "title": "Keep evidence connected to the story",
+      "takeaway": "A canonical plan keeps the evidence and narrative intact before rendering.",
+      "claim_ids": ["claim-neutral-model"]
+    },
+    {
+      "slide_id": "design",
+      "type": "evidence",
+      "title": "One slide, one clear point",
+      "takeaway": "Use action titles and evidence references to make the argument reviewable.",
+      "claim_ids": ["claim-one-point", "claim-neutral-model"]
+    },
+    {
+      "slide_id": "next",
+      "type": "closing",
+      "title": "Review the story before styling",
+      "takeaway": "Replace the demo plan with reviewed source material, validate it, then export and inspect the PPTX.",
+      "claim_ids": []
+    }
+  ]
+}

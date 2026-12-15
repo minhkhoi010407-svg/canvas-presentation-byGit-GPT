@@ -153,3 +153,7 @@ Playwright may automate browser-based previews, app UI, or web decks. It is not 
 9. Add image-first/reconstruction lane only after explicitly testing its image and editability contracts.
 10. Re-evaluate dependencies, upstream activity, compatibility, and licensing before release.
 
+## 14. Reference implementation boundary
+
+`10-REFERENCE-IMPLEMENTATION/citation-aware-pptx/` is a narrow, dependency-free example of the source-led outline-to-editable-PPTX path. It validates a JSON plan's source and claim references, then writes basic editable text and shape objects. It does not ingest documents or URLs, call an AI model, fact-check citations, render or inspect slides, or provide a production service. Treat it as a tested package-structure starter; run it through an Office-compatible renderer and the QA gates above before relying on its visual or cross-viewer fidelity.
+
