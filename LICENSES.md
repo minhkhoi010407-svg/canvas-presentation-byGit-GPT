@@ -26,4 +26,5 @@ The following source license files are preserved under each corresponding source
 - **Lucide:** GitHub's repository metadata returned `NOASSERTION`; the included upstream `LICENSE` states ISC and separately applies MIT terms to its enumerated Feather-derived icons. Follow the specific terms for the asset being redistributed.
 - A source license applies to that project's material, not automatically to assets, fonts, plugins, or third-party components that project may reference. Review upstream notices and the licenses for anything copied or installed.
 - Dependencies are not vendored. Installing a dependency introduces its own license and transitive notices; generate an application-specific third-party notice inventory at release time.
+- The aggregator-authored reference implementation in `10-REFERENCE-IMPLEMENTATION/citation-aware-pptx/` adds no third-party code, assets, fonts, or runtime dependencies. Its presence does not change the source-specific licensing scope or create an umbrella license for this repository.
 

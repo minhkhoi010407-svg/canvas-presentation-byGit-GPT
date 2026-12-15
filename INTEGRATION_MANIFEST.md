@@ -42,7 +42,13 @@ Full SHAs, observed archive names, source owners, commit dates, and precise scop
 
 ## Repository structure
 
-The repository follows the requested numbered layout: root guide, registry, manifest and license summary; `.github/copilot-instructions.md`; six core references; five skill bundles; two PPTX engine records; two optional framework records; application UI/icon notes; Playwright QA note; unified engine architecture; four example contexts; API/dependency/compatibility/limitation references; and setup/validation tools.
+The repository follows the requested numbered layout: root guide, registry, manifest and license summary; `.github/copilot-instructions.md`; six core references; five skill bundles; two PPTX engine records; two optional framework records; application UI/icon notes; Playwright QA note; unified engine architecture; four example contexts; API/dependency/compatibility/limitation references; setup/validation tools; and a bounded reference implementation.
+
+## Reference implementation update (2026-12-15)
+
+Added `10-REFERENCE-IMPLEMENTATION/citation-aware-pptx/`, a small Node.js-builtins-only vertical slice. It validates a JSON story plan's source/claim references and exports a basic editable 16:9 PPTX with text and shapes. Its design follows the repository-owned engine contracts and presentation guidance; no upstream implementation, asset, or new upstream source was added, so `SOURCE_REGISTRY.json` remains the 12-source upstream inventory. The initial prior-session prototype and its dependency tree were not copied or used.
+
+The deliverable `release/canvas-repo-Git-comp.zip` contains only the starter README, notice, source, sample plan, and focused tests. It does not vendor the 12 source repositories, install dependencies, or include a generated deck. PptxGenJS and its transitive dependencies are not used; the reference adapter is intentionally limited and must be opened/rendered in a target Office-compatible viewer before production use.
 
 ## Validation and final review
 
@@ -51,9 +57,10 @@ The repository follows the requested numbered layout: root guide, registry, mani
 - [x] Source license files are present; Playwright's Apache `NOTICE` is also present.
 - [x] Repository validation found no `node_modules`, cache/build-output directories, or likely credential files.
 - [x] Documentation distinguishes six curated source bundles from six reference-only resources; no full upstream mirror is claimed.
-- [x] No application build, slide render, exported PPTX, or end-to-end integration is claimed.
+- [x] Reference implementation tests validate source/claim linkage, slide order, PPTX ZIP structure, editable text shapes, and the clean ZIP allowlist.
+- [x] Generated PPTX XML parts were parsed locally; no target Office-compatible visual render or editability probe is claimed.
 
-**Validator result:** `node .\09-TOOLS\validate-repository\validate.mjs` — passed; 12 sources, 180 files, local links resolved. The seven upstream package metadata JSON files and source registry also parsed successfully.
+**Validator result:** `node .\09-TOOLS\validate-repository\validate.mjs` — passed; 12 upstream sources and local links resolved. The seven upstream package metadata JSON files and source registry also parsed successfully.
 
-The validator checks repository structure and local links, not upstream correctness or deck rendering. No root build/test suite exists; source scripts are preserved reference material and were not executed. This repository does not implement a production deck generator, so no end-to-end deck export was attempted.
+**Focused tests:** `node --test .\10-REFERENCE-IMPLEMENTATION\citation-aware-pptx\tests\build_deck.test.mjs` — 8 passed. The validator checks repository structure and local links, not upstream correctness or deck rendering. The generated sample package's 19 XML/rels parts parsed, but no Office/LibreOffice open, visual QA, renderer compatibility, or editable-object modification probe was run. This remains a reference adapter, not a production deck generator.
 
